@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: #FAF6F0;
+    color: #2C1E16;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Cormorant Garamond', 'Cairo', Georgia, serif;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] .font-display {
+    font-family: 'Cairo', 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-qr-card,
+  #printable-qr-card * {
+    visibility: visible;
+  }
+  #printable-qr-card {
+    position: fixed;
+    inset: 24px;
+    margin: auto;
+    max-width: 480px;
+    height: fit-content;
+    box-shadow: none !important;
+    border: 2px solid #1E4620 !important;
+  }
+}
+
+@keyframes liwaSunBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes liwaPalmRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes liwaArchDraw {
+  0% {
+    stroke-dashoffset: 140;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes liwaFloatCue {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-liwa-sun {
+  transform-origin: 24px 20px;
+  animation: liwaSunBloom 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-liwa-palm {
+  transform-origin: 24px 37px;
+  animation: liwaPalmRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.animate-liwa-arch {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: liwaArchDraw 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-liwa-cue {
+  animation: liwaFloatCue 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

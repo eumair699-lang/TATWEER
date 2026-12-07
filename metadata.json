@@ -1,0 +1,6 @@
+{
+  "name": "Liwa Harvest Link | رابط حصاد ليوا",
+  "description": "Direct year-round harvest marketplace connecting Liwa Date Festival and Liwa International Festival visitors with Al Dhafra family farms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
